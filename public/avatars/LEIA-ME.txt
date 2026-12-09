@@ -1,0 +1,4 @@
+Coloque aqui as imagens dos avatares com estes nomes exatos:
+  gabriel.png
+  leticia.png
+Formato quadrado (ex.: 512x512). Enquanto não existirem, o app mostra a inicial do apelido.
