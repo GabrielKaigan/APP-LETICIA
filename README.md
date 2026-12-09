@@ -23,12 +23,12 @@ App para compartilhar sugestões de cursos e conversar. São só 2 pessoas:
 
 ## Avatares
 
-Coloque as imagens prontas em `public/avatars/` com estes nomes:
+Os avatares já estão em `public/avatars/` (recortados do retrato chibi):
 
 - `public/avatars/gabriel.png`
 - `public/avatars/leticia.png`
 
-Enquanto não existirem, o app mostra a inicial do apelido num círculo colorido.
+Para trocar, substitua os arquivos mantendo os nomes. Se a imagem faltar, o app mostra a inicial do apelido.
 
 ## Como colocar no ar
 
