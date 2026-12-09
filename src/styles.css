@@ -331,3 +331,7 @@ textarea { resize: vertical; }
 .swatches i:nth-child(3) { background: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Barra da prévia ---------- */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; padding: 6px 12px; font-size: 0.78rem; background: var(--text); color: var(--bg); }
+.demo-bar button { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: 4px 12px; background: var(--primary); color: var(--on-primary); cursor: pointer; }

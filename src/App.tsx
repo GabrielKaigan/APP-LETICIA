@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './lib/auth'
 import { BadgeProvider } from './lib/badges'
-import { isConfigured, supabase, type Theme } from './lib/supabase'
+import { isConfigured, isDemo, supabase, type Theme } from './lib/supabase'
+import { DemoBar } from './components/DemoBar'
 import { applyTheme, markMoodAsked, shouldAskMood, storedTheme } from './lib/theme'
 import { BottomNav } from './components/Layout'
 import { MoodPicker } from './components/MoodPicker'
@@ -69,6 +70,7 @@ export default function App() {
   return (
     <BadgeProvider>
       <div className="app-shell">
+        {isDemo && <DemoBar />}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/notificacoes" element={<Notifications />} />

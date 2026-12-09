@@ -1,13 +1,17 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { mockSupabase } from './mockSupabase'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
 
-export const isConfigured = Boolean(url && key)
+export const isDemo = import.meta.env.VITE_DEMO === '1'
+export const isConfigured = isDemo || Boolean(url && key)
 
-export const supabase = createClient(url ?? 'http://localhost', key ?? 'missing', {
-  auth: { persistSession: true, autoRefreshToken: true },
-})
+export const supabase: SupabaseClient = isDemo
+  ? (mockSupabase as unknown as SupabaseClient)
+  : createClient(url ?? 'http://localhost', key ?? 'missing', {
+      auth: { persistSession: true, autoRefreshToken: true },
+    })
 
 export type Role = 'admin' | 'user'
 export type Theme = 'animada' | 'cansada' | 'estressada' | 'confusa'
